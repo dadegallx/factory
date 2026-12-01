@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Skeleton for the page. Replace the example content (a bakery taking orders online) with the job's own; keep the structure, ids and class names. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online orders for the bakery</title>
+<style>
+:root{
+  --bg:#f6f7f8; --paper:#fff; --fg:#1c2226; --muted:#5b6670; --line:#dde2e6;
+  --accent:#1f6f78; --accent-soft:#e3f0f1; --note:#7a5a12; --note-soft:#fbf2dc;
+  --f-body:system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13181b; --paper:#1a2024; --fg:#e4e9ec; --muted:#9aa7b0; --line:#2d363c;
+  --accent:#6cc0c8; --accent-soft:#1d3235; --note:#e2bd6a; --note-soft:#33291a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13181b; --paper:#1a2024; --fg:#e4e9ec; --muted:#9aa7b0; --line:#2d363c;
+  --accent:#6cc0c8; --accent-soft:#1d3235; --note:#e2bd6a; --note-soft:#33291a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body)}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.9em}
+.wrap{padding:24px 16px 48px}
+.sheet{max-width:780px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px clamp(16px,4vw,40px) 20px}
+h1{font-size:28px;line-height:1.15;margin:.2em 0}
+h2{font-size:20px;margin:0 0 .6em;padding-top:1.4em;border-top:1px solid var(--line)}
+h3{font-size:12px;margin:1.2em 0 .4em;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px}
+.goal{font-size:17px}
+.id{font:500 12.5px/1 var(--f-mono);color:var(--accent);background:var(--accent-soft);padding:3px 6px;border-radius:4px;white-space:nowrap}
+ol.reqs{list-style:none;padding:0;display:grid;gap:8px}
+ol.reqs li{display:grid;grid-template-columns:3.2em 1fr;gap:8px;align-items:baseline}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}
+.card p{margin:.3em 0 0}
+.meta{font-size:13px;color:var(--muted)}
+.callout{background:var(--note-soft);border-radius:6px;padding:8px 10px;font-size:14px;margin-top:8px}
+.callout b{color:var(--note)}
+footer{margin-top:2em;padding-top:1em;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="sheet"><article>
+  <h1>Online orders for the bakery</h1>
+  <time datetime="2026-03-02" class="meta">2 Mar 2026</time>
+  <nav aria-label="Sections"><a href="#goal">Goal</a><a href="#what">What</a><a href="#how">How</a><a href="#units">Units</a><a href="#out-of-scope">Out of scope</a></nav>
+
+  <section id="goal">
+    <h2>Goal</h2>
+    <p class="goal">Regulars order bread for next-morning pickup from their phone, and the baker sees tomorrow's totals by 8 pm.</p>
+  </section>
+
+  <section id="what">
+    <h2>What</h2>
+    <h3>Requirements</h3>
+    <ol class="reqs">
+      <li id="r1"><span class="id">R1</span><span>A customer picks items and a pickup slot and pays online; the order is confirmed by email.</span></li>
+      <li id="r2"><span class="id">R2</span><span>Orders close at 6 pm for the next morning.</span></li>
+    </ol>
+    <h3>Acceptance examples</h3>
+    <div class="card" id="ae1"><span class="id">AE1</span> <span class="meta">Covers R1, R2</span>
+      <p>At 5:55 pm a customer orders two sourdough loaves for 7:30; at 6:01 pm the same page says orders reopen tomorrow morning.</p></div>
+  </section>
+
+  <section id="how">
+    <h2>How</h2>
+    <div class="card" id="ktd1"><span class="id">KTD1</span> <b>Payments through the card provider's hosted checkout.</b> No card data touches our server, so there is nothing to certify.
+      <p class="meta">Governs R1 · settled: user's choice after the payment research</p></div>
+  </section>
+
+  <section id="units">
+    <h2>Units</h2>
+    <article class="card" id="u1"><span class="id">U1</span> <b>Order and pay</b>
+      <p class="meta">Waits on: nothing · Covers R1, AE1</p>
+      <p>The order page, the hosted checkout and the confirmation email, end to end.</p></article>
+    <article class="card" id="u2"><span class="id">U2</span> <b>Cut-off and the baker's totals</b>
+      <p class="meta">Waits on: U1 · Covers R2</p>
+      <p>Close orders at 6 pm and send the baker tomorrow's totals by item.</p>
+      <div class="callout"><b>Settles during the build:</b> whether the totals go by email or a printed sheet; the baker tries both in the first week.</div></article>
+  </section>
+
+  <section id="out-of-scope">
+    <h2>Out of scope</h2>
+    <ul><li>Delivery. Pickup only for now.</li></ul>
+  </section>
+
+  <footer>Composed 2 Mar 2026 by wayfind from the conversation with the bakery owner.</footer>
+</article></div></div>
+</body>
+</html>

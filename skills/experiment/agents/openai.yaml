@@ -1,0 +1,3 @@
+interface:
+  display_name: "Experiment"
+  short_description: "Try it live and report what happened"

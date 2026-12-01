@@ -1,0 +1,5 @@
+{
+  "name": "factory",
+  "owner": { "name": "Davide Gallo" },
+  "plugins": [ { "name": "factory", "source": "./", "description": "Wayfind any piece of work to a plan you say go on, then implement it to one pull request." } ]
+}
