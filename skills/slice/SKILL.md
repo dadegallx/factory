@@ -1,5 +1,5 @@
 ---
-name: foreman-slice
+name: slice
 description: Cut a whole job into units of work, once, from all of its specs together, and check that the job adds up before the user is asked for the go. Use when a briefing names it, when every spec of a job is agreed, or as the second step of a small job done in one thread.
 ---
 
@@ -38,6 +38,6 @@ The specs were settled in separate threads, each seeing one part, so this is whe
 
 ## Write it
 
-Write `plan.md` in the job folder from [assets/plan.md](assets/plan.md); [references/units.md](references/units.md) shows units written well. Then send the foreman one line: the number of units and the link.
+Write `plan.md` in the job folder from [assets/plan.md](assets/plan.md); [references/units.md](references/units.md) shows units written well. Then send the conductor one line: the number of units and the link.
 
 A small job done in one thread has no file: show the plan in the thread with what you assumed, and ask for the go there. Never in the same message as an open question, since a go given beside one is a go on something still changing.

@@ -1,12 +1,12 @@
 ---
 name: site-induction
-description: Set a Claude project up for the factory. Writes the two blocks of project instructions the foreman runs on, one that makes the main chat the foreman and one that says where the issue tracker is and what its states are called. Run once per project; re-run to change an answer.
+description: Set a Claude project up for the factory. Writes the two blocks of project instructions the conductor runs on, one that makes the main chat the conductor and one that says where the issue tracker is and what its states are called. Run once per project; re-run to change an answer.
 disable-model-invocation: true
 ---
 
 # Site induction
 
-The foreman runs on two blocks in the project's instructions: `## Foreman` makes the main chat load the skill, and `## Issue tracker` says where jobs are tracked. [assets/project-instructions.md](assets/project-instructions.md) is the template for both. This skill fills it in with the user and hands it over. These blocks will be obeyed for months, so look first, show a draft, and write only what the user approves.
+The conductor runs on two blocks in the project's instructions: `## Conductor` makes the main chat load the skill, and `## Issue tracker` says where jobs are tracked. [assets/project-instructions.md](assets/project-instructions.md) is the template for both. This skill fills it in with the user and hands it over. These blocks will be obeyed for months, so look first, show a draft, and write only what the user approves.
 
 Threads read neither block. They never touch the tracker, and their briefing names the skill to load.
 

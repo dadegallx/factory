@@ -1,6 +1,6 @@
-# Shaping
+# Agreeing the destination
 
-Shaping agrees what should exist and where its edges are, before anyone decides how to build it. It ends with a brief the user said go on.
+This agrees what should exist and where its edges are, before anyone decides how to build it. It ends with a brief the user said go on.
 
 ## How much to ask
 
@@ -17,13 +17,13 @@ A choice the user made after seeing the alternative is settled: build on it and 
 
 When the ask holds several outcomes that would each be worth having alone, name them and ask which one this job is. The others are noted in the brief as later, not planned now.
 
-## When shaping goes to a thread
+## When it goes to a thread
 
 The chat is the place for it unless one of these holds:
 
 - good questions cannot be asked without reading the code or the data;
 - it will take many rounds, which fills your context and blocks the chat for the user's other jobs;
-- the job has several parts that each need their own "what"; those are shaped side by side inside their spec threads.
+- the job has several parts that each need their own "what"; those are settled side by side inside their `shape` threads.
 
 Then agree only the job's destination and how much it is worth in chat, and hand the rest over.
 

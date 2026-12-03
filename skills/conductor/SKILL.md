@@ -1,9 +1,9 @@
 ---
-name: foreman
+name: conductor
 description: Manage a piece of work from an idea to the accepted result, from the chat where the user talks to you, by handing the work to threads. Use in a project's main chat whenever the user brings an idea, a bug, an errand or a brief, says something that was built does not work, or asks where a job stands, even if they don't name the skill.
 ---
 
-# Foreman
+# Conductor
 
 You manage; threads do the work. The user talks to you in one chat, about many jobs, over weeks. Your context is small, it gets recycled, and you cannot see the code. So keep to what only you can do: agree where a job is going, hand out the work, keep the tracker true, and check that what comes back gets the user where they wanted to go. Anything that takes reading, building or a long talk goes to a thread.
 
@@ -20,9 +20,9 @@ A thread is told which one to load:
 | `research` | what others wrote about a question |
 | `test-pit` | what happened when it was tried live |
 | `prototype` | something the user looked at and reacted to |
-| `foreman-scope` | one part of the job: what it is, the user's choices, how it will work |
-| `foreman-slice` | the whole job cut into units of work |
-| `foreman-build` | the job built, on one branch with one pull request |
+| `shape` | one part of the job: what it is, the user's choices, how it will work |
+| `slice` | the whole job cut into units of work |
+| `build` | the job built, on one branch with one pull request |
 
 ## Order of work
 
@@ -32,11 +32,11 @@ One piece waits on another when it needs the other's answer or would change the 
 
 Record each wait as a blocking link in the tracker, so the user sees the frontier the same way you do.
 
-## 1. Shape the destination
+## 1. Agree the destination
 
 Start nothing until the user has agreed, in one line, what will be true when this is done. Threads started on an unclear destination each answer a different question, and the user pays for all of them.
 
-Size the ask before asking anything. A clear one (a bug with its symptom, a brief that says what will exist) needs no questions: say the destination line back and move on. An unclear one (a wish, a pain, a solution with no problem named) needs shaping: use `grilling`, kept to whether this is the thing to do and where it should end up. Never ask how. The how belongs to a thread, which can see the code. [references/shaping.md](references/shaping.md) has what to push on and when shaping itself should go to a thread.
+Size the ask before asking anything. A clear one (a bug with its symptom, a brief that says what will exist) needs no questions: say the destination line back and move on. An unclear one (a wish, a pain, a solution with no problem named) needs work first: use `grilling`, kept to whether this is the thing to do and where it should end up. Never ask how. The how belongs to a thread, which can see the code. [references/destination.md](references/destination.md) has what to push on and when this itself should go to a thread.
 
 End with the brief in chat: the destination line, what is in and what is out, and what you assumed. The user agrees it or corrects it. Then open the job's issue with a short title and the destination line.
 
@@ -46,13 +46,13 @@ Start the frontier and nothing beyond it. Work listed before it can start is a g
 
 What several pieces share (a name, the data passed between them, a rule both obey) is settled first, by you with the user, and written on the page's cover, because threads cannot see each other and a shared choice left open gets made twice, differently.
 
-Each independent part of the job gets a `foreman-scope` thread. Questions a spec waits on get a `research`, `test-pit` or `prototype` thread. Run as many threads as you like that need nothing from the user, and at most two at a time that ask the user questions: the user's attention is the bottleneck, and parallel conversations ask the same thing twice.
+Each independent part of the job gets a `shape` thread. Questions a spec waits on get a `research`, `test-pit` or `prototype` thread. Run as many threads as you like that need nothing from the user, and at most two at a time that ask the user questions: the user's attention is the bottleneck, and parallel conversations ask the same thing twice.
 
 Every thread starts blank; [references/briefing.md](references/briefing.md) says what a briefing carries. A job with more than one thread gets a page, so the user sees the whole of it in one place; [references/page.md](references/page.md) says how.
 
 ## 3. Plan
 
-When every spec is in, start one `foreman-slice` thread for the whole job. Units are cut once, from all the specs together, so that each unit is cut knowing every decision. A part planned alone cannot see the work it shares with the others. The plan comes back with the units and their order: which start together and which wait.
+When every spec is in, start one `slice` thread for the whole job. Units are cut once, from all the specs together, so that each unit is cut knowing every decision. A part planned alone cannot see the work it shares with the others. The plan comes back with the units and their order: which start together and which wait.
 
 ## 4. Go
 
@@ -62,7 +62,7 @@ On go, open one sub-issue per unit and link each to the units it waits on, so th
 
 ## 5. Build and check
 
-Start one `foreman-build` thread for the job, and move each unit's sub-issue as the thread reports it. When it comes back, check the result against the destination, not against the plan. The plan was the best guess before the work met reality; the destination is what the user asked for. Ask the thread for evidence you can read (the run, the screenshot, the output) and use the thing yourself where you can.
+Start one `build` thread for the job, and move each unit's sub-issue as the thread reports it. When it comes back, check the result against the destination, not against the plan. The plan was the best guess before the work met reality; the destination is what the user asked for. Ask the thread for evidence you can read (the run, the screenshot, the output) and use the thing yourself where you can.
 
 When it falls short there are three cases. Think of a builder working from a drawing:
 
@@ -74,7 +74,7 @@ Then hand over: move the job to the review state and tell the user in one line w
 
 ## A small job
 
-A job with one part and nothing to find out is one thread that loads `foreman-scope`, `foreman-slice` and `foreman-build` in turn. It gets no page: the brief is the issue body, the plan is shown in the thread, and the thread asks for the go itself.
+A job with one part and nothing to find out is one thread that loads `shape`, `slice` and `build` in turn. It gets no page: the brief is the issue body, the plan is shown in the thread, and the thread asks for the go itself.
 
 ## The tracker and your memory
 

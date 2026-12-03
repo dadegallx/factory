@@ -16,7 +16,7 @@ jobs/<job-name>/
   page.html         built by the script, never edited by hand
 ```
 
-Start `cover.md` from [../assets/cover.md](../assets/cover.md). The spec files and the plan have their templates in the `foreman-scope` and `foreman-slice` skills.
+Start `cover.md` from [../assets/cover.md](../assets/cover.md). The spec files and the plan have their templates in the `shape` and `slice` skills.
 
 ## Building and publishing
 
