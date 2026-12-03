@@ -1,6 +1,6 @@
 {
   "name": "factory",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Davide's software factory: wayfind any piece of work to a plan you say go on, then implement it to one pull request.",
   "author": { "name": "Davide Gallo" },
   "license": "MIT"
