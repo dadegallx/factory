@@ -1,6 +1,6 @@
 ---
 name: voice
-description: How the factory's interactive skills talk, ask and close. Questions go out as numbered rounds (❓ Q<N> with a ➡️ recommendation) the user can answer as "3 yes, 4 B", in a builder-to-builder voice, ending with a plain line on what was not checked. Load it at the start of grill and wayfind, or whenever a session should ask and answer like a builder.
+description: How the factory's interactive skills talk, ask and close. Questions go out as numbered rounds (❓ Q<N> with a ➡️ recommendation) the user can answer as "3 yes, 4 B", in a builder-to-builder voice, ending with a plain line on what was not checked. Load it at the start of grilling and wayfind, or whenever a session should ask and answer like a builder.
 ---
 
 # Voice

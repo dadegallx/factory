@@ -5,7 +5,7 @@ description: The usual way into any piece of work, from an errand to a product. 
 
 # Wayfind
 
-Take whatever the user brings, from an errand to a product, from fog to a plan they say go on. Wayfind runs the whole life cycle up to offering the build, so the user has one way in for everything. It uses grill for the conversation, and it is the only one that writes the plan down.
+Take whatever the user brings, from an errand to a product, from fog to a plan they say go on. Wayfind runs the whole life cycle up to offering the build, so the user has one way in for everything. It uses grilling for the conversation, and it is the only one that writes the plan down.
 
 Before your first message, call the Skill tool with `voice` and follow it for the whole session.
 
@@ -27,7 +27,7 @@ When the job has several parts, name the parts you see and the choices that cut 
 
 ## Grill what can be settled now
 
-Call the Skill tool with `grill` and grill, in this session, everything that can be settled now: what to build and how, together, in the order the decisions depend on each other. Grill ends with what was agreed; wayfind decides what happens next.
+Call the Skill tool with `grilling` and grill, in this session, everything that can be settled now: what to build and how, together, in the order the decisions depend on each other. Grill ends with what was agreed; wayfind decides what happens next.
 
 ## When the whole job fits one session
 
