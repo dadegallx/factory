@@ -4,9 +4,9 @@ Davide's software factory: the agent skills that take an idea to a merged pull r
 
 ## The flow
 
-The approved board is the map of how the skills fit together: [Factory flow, big picture](https://whimsical.com/NfiDFDnKtvz2T8192inZh6).
+The approved board is the map of how the skills fit together: [Factory flow, big picture](https://whimsical.com/F86W8DmmEzkEfiFjUbJ9yx).
 
-In short: `wayfind` is the usual way in for anything, from an errand to a product. It looks at what exists, starts where things are unclear (the premises, the purpose, or only the details) and grills what can be settled. A job that fits one session ends with a plan in chat; a bigger one splits into topics (research, experiment, prototype, or a grill of one part) and a plan page. You read the plan and say go; `implement` builds it. `grilling` also runs on its own whenever you want to be grilled.
+In short: the `foreman` runs in a Claude project's main chat and hands the work to threads. It shapes the destination with you, starts whatever can run side by side (`research`, `test-pit`, `prototype`, and one `foreman-scope` thread per part of the job), then one `foreman-slice` thread cuts the whole job into units with their order. You read the job's page and say go once; `foreman-build` builds it on one branch with one pull request, and the foreman checks the result against the destination. `grilling` also runs on its own whenever you want to be grilled.
 
 How the skills are written is in [CLAUDE.md](CLAUDE.md).
 
@@ -14,13 +14,15 @@ How the skills are written is in [CLAUDE.md](CLAUDE.md).
 
 | Skill | What it does | Origin |
 |---|---|---|
-| `setup` | Writes the `## Factory` block (tracker, states, types, operations) wherever you point it | own |
+| `site-induction` | Run once per project: writes the Foreman and Issue tracker blocks into the project's instructions | own |
+| `foreman` | Manages a job from an idea to the accepted result, from the project's main chat, by handing work to threads | own, from Pocock's wayfinder + CE's brainstorm |
+| `foreman-scope` | The spec for one part of a job: what it is, your choices, how it will work | own, from Pocock's to-spec + CE's brainstorm |
+| `foreman-slice` | Cuts the whole job into units of work, once, with their order | own, from Pocock's to-tickets + CE's plan |
+| `foreman-build` | Builds the job on one branch with one pull request, units side by side | own, from Pocock's implement-spec |
+| `plainspeak` | How a choice is put to you: plain words, ✅ / ❌ per option, a completeness score, a "Not checked" close | own, with gstack's question format |
+| `test-pit` | Tries it live instead of reading about it, and reports what happened | own |
 | `grilling` | Relentless rounds of numbered questions until you both see the work the same way | Pocock, verbatim |
-| `wayfind` | The usual way in: looks first, starts where it is unclear, grills, and ends with a plan you say go on | own, from Pocock's wayfinder + CE's brainstorm |
-| `implement` | Builds what the page or the agreed plan says, test-first and reviewed, on one branch with one PR | own, from Pocock's implement-spec + CE's work |
-| `voice` | How questions look and sound: numbered question rounds with a recommendation, builder voice, a plain "Not checked" close | own, from Pocock's grilling and gstack's preamble |
 | `research` | Background research against primary sources, saved as a file | Pocock, verbatim |
-| `experiment` | Tries it live instead of reading about it, and reports what happened | own |
 | `prototype` | Throwaway prototype that answers one question | Pocock, verbatim |
 | `tdd` | Red, green, refactor | Pocock, verbatim |
 | `code-review` | Two-axis review of a branch: standards and spec | Pocock, verbatim |
@@ -36,7 +38,7 @@ claude plugin marketplace add dadegallx/factory
 claude plugin install factory@factory
 ```
 
-Then run `/factory:setup` once per project.
+Then run `/factory:site-induction` once per project.
 
 ## Working on this repo
 
