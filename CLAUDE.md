@@ -18,7 +18,7 @@ The approved board is the source for how the skills fit together: https://whimsi
 - When rewriting a skill, read the skills it comes from in full (Matt Pocock's skills, Compound Engineering's ce-brainstorm, ce-plan and ce-work), not notes about them. Notes lose exactly the phrasing that made the original work.
 - Examples in a skill are broad, everyday tasks, not Davide's own projects. His real tasks are the eval cases, and a skill that shows one as its worked example passes that case by copying.
 - Written files never cite conversation question numbers (`Q12`). A reader of the repo cannot see the conversation.
-- `tdd`, `code-review` and `pr` stay verbatim copies of Pocock's for now (see `PROVENANCE.md`).
+- `grilling`, `research`, `prototype`, `tdd`, `code-review` and `pr` stay verbatim copies of Pocock's (see `PROVENANCE.md`). A skill of ours never shares a name with one of his.
 
 ## Evals
 

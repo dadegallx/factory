@@ -1,0 +1,98 @@
+<title>Job page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column. Cover first, then a strip of chips, then each spec and the plan as its own sheet. */
+:root {
+  --bg: #f3f5f7; --sheet: #ffffff; --fg: #17212b; --muted: #5b6875; --line: #d9dfe5;
+  --accent: #0b6e7a; --accent-soft: #e2f1f2; --yours: #7a4b0b; --yours-soft: #f6ecda;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161b; --sheet: #19212a; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3742;
+  --accent: #5cc4cf; --accent-soft: #15333a; --yours: #e3b56a; --yours-soft: #33291a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161b; --sheet: #19212a; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3742;
+  --accent: #5cc4cf; --accent-soft: #15333a; --yours: #e3b56a; --yours-soft: #33291a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; }
+main { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 1.9rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.sheet > header { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; justify-content: space-between; }
+.sheet > header h2 { font-size: 1.35rem; }
+.open { font-size: .875rem; color: var(--yours); }
+.block { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.block > h2 { font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-family: var(--body); font-weight: 600; }
+.block p, .block ul { margin: 0; }
+.block ul { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .35rem; }
+.block em { color: var(--muted); }
+.block-destination p { font-family: var(--display); font-size: 1.3rem; line-height: 1.35; }
+.unit { border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .25rem; }
+.unit h3 { font-size: 1rem; }
+.unit p { margin: 0; }
+nav h2 { font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-family: var(--body); font-weight: 600; margin-bottom: .4rem; }
+nav ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+nav li { border-bottom: 1px solid var(--line); }
+nav a { text-decoration: none; color: var(--fg); padding: .55rem .25rem; display: flex; flex-wrap: wrap; gap: .1rem 1rem; align-items: baseline; }
+nav a .n { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.2rem; }
+nav a .t { font-weight: 500; flex: 1 1 12rem; }
+nav a .o { color: var(--yours); font-size: .875rem; flex-basis: 100%; padding-left: 2.2rem; }
+nav a:focus-visible .t, nav a:hover .t { color: var(--accent); text-decoration: underline; }
+nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet > header .n { color: var(--muted); font-weight: 500; margin-right: .5rem; }
+.sub { color: var(--muted); margin: .4rem 0 0; }
+footer { color: var(--muted); font-size: .8rem; }
+</style>
+<main id="page"><p class="eyebrow">Loading the job page</p></main>
+<script type="application/json" id="parts">__PARTS__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+(function () {
+  var parts = JSON.parse(document.getElementById('parts').textContent);
+  var page = document.getElementById('page');
+  page.textContent = '';
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function split(text) {
+    var meta = {}, m = text.match(/^---\n([\s\S]*?)\n---\n?/);
+    if (m) { m[1].split('\n').forEach(function (l) { var i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }); text = text.slice(m[0].length); }
+    return { meta: meta, body: text };
+  }
+  function blocks(html, into) {
+    var tmp = document.createElement('div'); tmp.innerHTML = html;
+    var block = null, unit = null;
+    Array.prototype.slice.call(tmp.childNodes).forEach(function (n) {
+      if (n.nodeName === 'H2') { block = document.createElement('div'); block.className = 'block block-' + slug(n.textContent); into.appendChild(block); unit = null; }
+      if (!block) { block = document.createElement('div'); block.className = 'block'; into.appendChild(block); }
+      if (n.nodeName === 'H3') { unit = document.createElement('div'); unit.className = 'unit'; block.appendChild(unit); }
+      (unit || block).appendChild(n);
+    });
+  }
+  var cover = split(parts[0].text);
+  document.title = cover.meta.title || 'Job page';
+  var head = document.createElement('header');
+  head.innerHTML = '<p class="eyebrow">Job</p><h1></h1><p class="sub"></p>';
+  head.querySelector('h1').textContent = cover.meta.title || '';
+  head.querySelector('.sub').textContent = [cover.meta.status, 'Built __BUILT__'].filter(Boolean).join(' · ');
+  page.appendChild(head);
+  var first = document.createElement('section'); first.className = 'sheet'; blocks(marked.parse(cover.body), first); page.appendChild(first);
+  var nav = document.createElement('nav'); nav.setAttribute('aria-label', 'Contents'); nav.innerHTML = '<h2>Contents</h2><ol></ol>'; page.appendChild(nav);
+  function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+  parts.slice(1).forEach(function (p, i) {
+    var s = split(p.text), id = slug(p.name), title = s.meta.title || p.name;
+    var sec = document.createElement('section'); sec.className = 'sheet'; sec.id = id;
+    var h = document.createElement('header'); h.innerHTML = '<h2><span class="n"></span></h2>';
+    h.querySelector('.n').textContent = i + 1; h.querySelector('h2').appendChild(document.createTextNode(title));
+    if (s.meta.open) h.appendChild(el('span', 'open', 'Still open: ' + s.meta.open));
+    sec.appendChild(h); blocks(marked.parse(s.body), sec); page.appendChild(sec);
+    var li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + id;
+    a.appendChild(el('span', 'n', i + 1)); a.appendChild(el('span', 't', title));
+    if (s.meta.open) a.appendChild(el('span', 'o', 'Still open: ' + s.meta.open));
+    li.appendChild(a); nav.querySelector('ol').appendChild(li);
+  });
+  var f = document.createElement('footer'); f.textContent = 'Built __BUILT__ from ' + parts.length + ' files in the job folder. Each section is written only by its own thread.'; page.appendChild(f);
+})();
+</script>
