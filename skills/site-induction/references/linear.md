@@ -22,7 +22,7 @@ Linear, team **<TEAM>**<, project **<PROJECT>**>, through the Linear tools.
 **Types**
 
 ```markdown
-One label from the `type` group: `type:research`, `type:test-pit`, `type:prototype`, `type:scope`, `type:slice` or `type:unit`. Sub-issues do not inherit labels, so pass the label when creating one.
+One label from the `type` group: `type:research`, `type:test-pit`, `type:prototype`, `type:shape`, `type:slice` or `type:unit`. Sub-issues do not inherit labels, so pass the label when creating one.
 ```
 
 **Operations**

@@ -1,5 +1,5 @@
 {
   "name": "factory",
   "owner": { "name": "Davide Gallo" },
-  "plugins": [ { "name": "factory", "source": "./", "description": "A foreman that takes any piece of work from an idea to one pull request, handing the work to threads." } ]
+  "plugins": [ { "name": "factory", "source": "./", "description": "A conductor that takes any piece of work from an idea to one pull request, handing the work to threads." } ]
 }
