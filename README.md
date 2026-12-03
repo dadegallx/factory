@@ -4,7 +4,7 @@ Davide's software factory: the agent skills that take an idea to a merged pull r
 
 ## The flow
 
-The approved board is the map of how the skills fit together: [Factory flow, big picture](https://whimsical.com/NfiDFDnKtvz2T8192inZh6).
+The approved board is the map of how the skills fit together: [Factory flow, big picture](https://whimsical.com/F86W8DmmEzkEfiFjUbJ9yx).
 
 In short: the `foreman` runs in a Claude project's main chat and hands the work to threads. It shapes the destination with you, starts whatever can run side by side (`research`, `test-pit`, `prototype`, and one `foreman-scope` thread per part of the job), then one `foreman-slice` thread cuts the whole job into units with their order. You read the job's page and say go once; `foreman-build` builds it on one branch with one pull request, and the foreman checks the result against the destination. `grilling` also runs on its own whenever you want to be grilled.
 

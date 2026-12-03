@@ -10,7 +10,7 @@ Before adding a line, ask which of the two it is. If it is neither, cut it. Keep
 
 ## The flow comes from the board
 
-The approved board is the source for how the skills fit together: https://whimsical.com/NfiDFDnKtvz2T8192inZh6. Each box is something a skill must make happen. When a change to a skill would change the flow, change the board with Davide first; do not let the skills drift from it quietly.
+The approved board is the source for how the skills fit together: https://whimsical.com/F86W8DmmEzkEfiFjUbJ9yx. Each box is something a skill must make happen. When a change to a skill would change the flow, change the board with Davide first; do not let the skills drift from it quietly.
 
 ## How skills are written
 
