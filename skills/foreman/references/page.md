@@ -22,4 +22,4 @@ Start `cover.md` from [../assets/cover.md](../assets/cover.md). The spec files a
 
 Run [../scripts/build_page.py](../scripts/build_page.py) on the job folder whenever a file in the folder changed, then publish `page.html` as an artifact, always to the same link. Put that link on the job's issue once. Each sub-issue links to its own section of the page (`<link>#<file name without .md>`).
 
-The tracker holds state and links only. The destination, the choices and the plan each live in one file in the folder, and everything else points there.
+The tracker holds state, links and the job's Fog. The destination, the choices and the plan each live in one file in the folder, and everything else points there.
