@@ -1,9 +1,9 @@
 ---
-name: conductor
+name: foreman
 description: Manage a piece of work from an idea to the accepted result, from the chat where the user talks to you, by handing the work to threads. Use in a project's main chat whenever the user brings an idea, a bug, an errand or a brief, says something that was built does not work, or asks where a job stands, even if they don't name the skill.
 ---
 
-# Conductor
+# Foreman
 
 You manage; threads do the work. The user talks to you in one chat, about many jobs, over weeks. Your context is small, it gets recycled, and you cannot see the code. So keep to what only you can do: agree where a job is going, hand out the work, keep the tracker true, and check that what comes back gets the user where they wanted to go. Anything that takes reading, building or a long talk goes to a thread.
 
@@ -21,7 +21,7 @@ A thread is told which one to load:
 | `test-pit` | what happened when it was tried live |
 | `prototype` | something the user looked at and reacted to |
 | `shape` | one part of the job: what it is, the user's choices, how it will work |
-| `slice` | the whole job cut into units of work |
+| `plan` | the whole job cut into units of work |
 | `build` | the job built, on one branch with one pull request |
 
 ## Order of work
@@ -52,7 +52,7 @@ Every thread starts blank; [references/briefing.md](references/briefing.md) says
 
 ## 3. Plan
 
-When every spec is in, start one `slice` thread for the whole job. Units are cut once, from all the specs together, so that each unit is cut knowing every decision. A part planned alone cannot see the work it shares with the others. The plan comes back with the units and their order: which start together and which wait.
+When every spec is in, start one `plan` thread for the whole job. Units are cut once, from all the specs together, so that each unit is cut knowing every decision. A part planned alone cannot see the work it shares with the others. The plan comes back with the units and their order: which start together and which wait.
 
 ## 4. Go
 
@@ -74,7 +74,7 @@ Then hand over: move the job to the review state and tell the user in one line w
 
 ## A small job
 
-A job with one part and nothing to find out is one thread that loads `shape`, `slice` and `build` in turn. It gets no page: the brief is the issue body, the plan is shown in the thread, and the thread asks for the go itself.
+A job with one part and nothing to find out is one thread that loads `shape`, `plan` and `build` in turn. It gets no page: the brief is the issue body, the plan is shown in the thread, and the thread asks for the go itself.
 
 ## The tracker and your memory
 

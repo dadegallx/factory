@@ -8,7 +8,7 @@ A briefing carries:
 - **Pointers**: the job's page and the section or file this thread owns, and anything a find-out thread already produced.
 - **What is settled**, with the alternative that was turned down, so the thread builds on it and does not survey it again. Add: "If you find evidence that a settled choice cannot work, report it."
 - **Limits in the user's own words**: what not to touch, what needs their go.
-- **Which skill to load**: `research`, `test-pit`, `prototype`, `shape`, `slice` or `build`.
+- **Which skill to load**: `research`, `test-pit`, `prototype`, `shape`, `plan` or `build`.
 - **What to send back**: one line and a link. The thread does not touch the tracker.
 
 Choices that belong to the user are put to the user by the thread, in the thread, so the answer lands where the work is.
