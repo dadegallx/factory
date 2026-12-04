@@ -19,15 +19,15 @@ Load `plainspeak`, then `grilling`, and grill this part: what it is first, then 
 
 Two kinds of question are not for this conversation:
 
-- **One that can be tried or looked up.** Load `research`, `test-pit` or `prototype` here when it is small. A long one goes to the conductor as a question this spec waits on, so it runs beside you instead of filling your context.
-- **One that another part also depends on** (a name, the data passed between parts, a rule both obey). Send it to the conductor and build on the answer. Settled here, it gets settled differently next door.
+- **One that can be tried or looked up.** Load `research`, `test-pit` or `prototype` here when it is small. A long one goes to the foreman as a question this spec waits on, so it runs beside you instead of filling your context.
+- **One that another part also depends on** (a name, the data passed between parts, a rule both obey). Send it to the foreman and build on the answer. Settled here, it gets settled differently next door.
 
 ## Write it
 
 Write to the file the briefing names; you are its only writer. Put down only what is settled, as it settles, so the user can open the page at any point and trust every line. Start from [assets/spec.md](assets/spec.md) and keep its headings, since the page is stitched from these files by heading. [references/example.md](references/example.md) shows a finished one.
 
-Cut no units of work. They are cut once for the whole job by `slice`, which can see every part.
+Cut no units of work. They are cut once for the whole job by `plan`, which can see every part.
 
-While a choice is still with the user, the file's `open:` line says which. When the user has made the last one, remove the line and send the conductor one line with the link to your section.
+While a choice is still with the user, the file's `open:` line says which. When the user has made the last one, remove the line and send the foreman one line with the link to your section.
 
-A small job done in one thread has no file: show the spec in the thread and carry on to `slice`.
+A small job done in one thread has no file: show the spec in the thread and carry on to `plan`.

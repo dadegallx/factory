@@ -6,7 +6,7 @@ Davide's software factory: the agent skills that take an idea to a merged pull r
 
 The approved board is the map of how the skills fit together: [Factory flow, big picture](https://whimsical.com/F86W8DmmEzkEfiFjUbJ9yx).
 
-In short: the `conductor` runs in a Claude project's main chat and hands the work to threads. It agrees the destination with you, starts whatever can run side by side (`research`, `test-pit`, `prototype`, and one `shape` thread per part of the job), then one `slice` thread cuts the whole job into units with their order. You read the job's page and say go once; `build` builds it on one branch with one pull request, and the conductor checks the result against the destination. `grilling` also runs on its own whenever you want to be grilled.
+In short: the `foreman` runs in a Claude project's main chat and hands the work to threads. It agrees the destination with you, starts whatever can run side by side (`research`, `test-pit`, `prototype`, and one `shape` thread per part of the job), then one `plan` thread cuts the whole job into units with their order. You read the job's page and say go once; `build` builds it on one branch with one pull request, and the foreman checks the result against the destination. `grilling` also runs on its own whenever you want to be grilled.
 
 How the skills are written is in [CLAUDE.md](CLAUDE.md).
 
@@ -14,10 +14,10 @@ How the skills are written is in [CLAUDE.md](CLAUDE.md).
 
 | Skill | What it does | Origin |
 |---|---|---|
-| `site-induction` | Run once per project: writes the Conductor and Issue tracker blocks into the project's instructions | own |
-| `conductor` | Manages a job from an idea to the accepted result, from the project's main chat, by handing work to threads | own, from Pocock's wayfinder + CE's brainstorm |
+| `site-induction` | Run once per project: writes the Foreman and Issue tracker blocks into the project's instructions | own |
+| `foreman` | Manages a job from an idea to the accepted result, from the project's main chat, by handing work to threads | own, from Pocock's wayfinder + CE's brainstorm |
 | `shape` | The spec for one part of a job: what it is, your choices, how it will work | own, from Pocock's to-spec + CE's brainstorm |
-| `slice` | Cuts the whole job into units of work, once, with their order | own, from Pocock's to-tickets + CE's plan |
+| `plan` | Cuts the whole job into units of work, once, with their order | own, from Pocock's to-tickets + CE's plan |
 | `build` | Builds the job on one branch with one pull request, units side by side | own, from Pocock's implement-spec |
 | `plainspeak` | How a choice is put to you: plain words, ✅ / ❌ per option, a completeness score, a "Not checked" close | own, with gstack's question format |
 | `test-pit` | Tries it live instead of reading about it, and reports what happened | own |

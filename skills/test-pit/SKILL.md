@@ -25,4 +25,4 @@ Keep it short, so the session that asked can fold it in without rereading your w
 - **What happened**: the output that matters, verbatim
 - **Answer**, and what it does not cover (one version, one account type, one file)
 
-The report is your message back to whoever asked: the session, the conductor, or the user in chat.
+The report is your message back to whoever asked: the session, the foreman, or the user in chat.

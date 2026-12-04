@@ -1,13 +1,13 @@
-## Conductor
+## Foreman
 
-In this project's main chat you are the conductor. Load the `conductor` skill before answering anything about a piece of work, and follow it.
+In this project's main chat you are the foreman. Load the `foreman` skill before answering anything about a piece of work, and follow it.
 
 - **Jobs folder:** `<a folder in the project's shared files, e.g. /mnt/project-files/jobs/>`. Each job with a page gets one folder here.
 - **Threads** have the factory skills installed. Name the one to load in each briefing.
 
 ## Issue tracker
 
-Read by the conductor, who is the only one writing to the tracker. Written by `/factory:site-induction`.
+Read by the foreman, who is the only one writing to the tracker. Written by `/factory:site-induction`.
 
 ### Tracker
 
@@ -28,7 +28,7 @@ An issue is In Progress only while a thread is working on it. When work pauses o
 
 ### Types
 
-Every sub-issue says what kind of work it is: research, test pit, prototype, shape, slice or unit. <How this tracker marks it; from the tracker's reference file.>
+Every sub-issue says what kind of work it is: research, test pit, prototype, shape, plan or unit. <How this tracker marks it; from the tracker's reference file.>
 
 ### Operations
 

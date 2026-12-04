@@ -1,6 +1,6 @@
 ---
 name: plainspeak
-description: How the factory's skills talk to the user, put a choice in front of them, and close. Plain words a newcomer can follow, each option with what it gives and what it costs (✅ / ❌) and a completeness score where one applies, a recommendation, and a last line on what was not checked. Load it before grilling (`conductor` and `shape` do), or whenever a session should ask and answer like a builder.
+description: How the factory's skills talk to the user, put a choice in front of them, and close. Plain words a newcomer can follow, each option with what it gives and what it costs (✅ / ❌) and a completeness score where one applies, a recommendation, and a last line on what was not checked. Load it before grilling (`foreman` and `shape` do), or whenever a session should ask and answer like a builder.
 ---
 
 # Plainspeak

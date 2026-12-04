@@ -16,7 +16,7 @@ The units are not a list of steps. They are a graph of what waits on what, so th
 1. Read the cover, the specs and the plan.
 2. Work on this session's own fresh branch if it has one, otherwise branch from the up-to-date default branch. A later session picking the job up continues on the same branch.
 3. Build the frontier. One unit: build it yourself with `tdd`. Several: one helper per unit, in the background, each with `tdd` in its own worktree. Point helpers at the spec and their unit instead of copying text to them.
-4. Merge each finished unit into the job's branch, then start whatever that put on the frontier. When a briefing started you, send the conductor one line per unit merged.
+4. Merge each finished unit into the job's branch, then start whatever that put on the frontier. When a briefing started you, send the foreman one line per unit merged.
 5. When every unit is merged, run `code-review` on the branch and fix what it finds in one pass.
 6. Open the pull request with a body from `pr` that links the job's page.
 7. Report the pull request, where you left the plan and why, and evidence a reader without the code can judge: the commands that ran green and a screenshot of each spec example that has a screen. End with plainspeak's `Not checked:` line.
