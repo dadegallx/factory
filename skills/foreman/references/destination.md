@@ -29,9 +29,33 @@ Then agree only the job's destination and how much it is worth in chat, and hand
 
 ## The brief
 
+The labels are for chat, where the user checks each part. The issue is written differently (below).
+
 ```markdown
 **Destination:** <one line: what will be true when this is done>
 **In:** <what this job covers>
 **Out:** <what it does not, and what is left for later>
 **Assumed:** <what you decided without asking; the user can overturn any of it>
+```
+
+## The job's issue
+
+Prose, without the brief's labels: a reader of the tracker wants the job, not a form. Three parts:
+
+- **A sentence or two on what will be true when it is done.**
+- **One line pointing to where the detail lives**: the page once it exists; before that, the spec or the brief, by path if it has no link yet.
+- **Fog**: what nobody knows yet, each item with the fact that makes it a real problem. A bare "auth TBD" tells the reader nothing; why it is hard does. Fog is not what you assumed: the brief's assumptions are decided, Fog is what is still open.
+
+Attach every source the job leans on as a named link (the brief, the repo, a prototype, the page once it is published), so the issue is the way into all of it.
+
+```markdown
+A customer moves their own booking to a free slot without writing to the shop, and the shop stops spending its mornings on reschedule emails.
+
+The spec is on the attached job page.
+
+## Fog
+
+- Whether the booking system lets an outside app move a booking. Its API docs only show creating and cancelling.
+- What happens to a deposit when a booking moves to a cheaper slot. The shop has no written rule, and staff decide case by case.
+- Who gets told when a slot moves. Some bookings are made by an assistant on someone else's behalf.
 ```
