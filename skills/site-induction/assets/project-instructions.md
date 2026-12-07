@@ -13,7 +13,7 @@ Read by the foreman, who is the only one writing to the tracker. Written by `/fa
 
 <Where jobs are tracked and through which tools; from the tracker's reference file.>
 
-The tracker is for people to see where things stand. Titles and bodies stay short, and what a job is lives on its page.
+The tracker is for people to see where things stand. Titles stay short, and what a job is in detail lives on its page.
 
 ### States
 

@@ -1,6 +1,6 @@
 {
   "name": "factory",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Davide's software factory: a foreman that takes any piece of work from an idea to one pull request, handing the work to threads.",
   "author": {
     "name": "Davide Gallo"

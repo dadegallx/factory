@@ -32,5 +32,5 @@ One label from the `type` group: `type:research`, `type:test-pit`, `type:prototy
 - **Link what waits on what:** create the issues first, then `save_issue {id, blockedBy: [...]}` in a second pass, since a link needs both ids. The list appends; remove one with `removeBlockedBy`.
 - **Find the frontier:** `list_issues {parentId: <job issue>}`, then `get_issue {id, fields: ["relations"]}` for each open one. It is on the frontier when every issue in its `blockedBy` is Done or Canceled. Linear keeps finished blockers in the list, so an empty list is not the test.
 - **Move a state:** `save_issue {id, state: "<name from the States table>"}`.
-- **Attach the page:** `save_issue {id: <job issue>, links: [{url, title: "Job page"}]}` once. The link stays the same when the page is republished.
+- **Attach a source:** `save_issue {id: <job issue>, links: [{url, title}]}`, one link per source the job leans on (the brief, the repo, a prototype, the job page), each titled by what it is. Links append. The page's link stays the same when it is republished, so attach it once.
 ```

@@ -38,7 +38,7 @@ Start nothing until the user has agreed, in one line, what will be true when thi
 
 Size the ask before asking anything. A clear one (a bug with its symptom, a brief that says what will exist) needs no questions: say the destination line back and move on. An unclear one (a wish, a pain, a solution with no problem named) needs work first: use `grilling`, kept to whether this is the thing to do and where it should end up. Never ask how. The how belongs to a thread, which can see the code. [references/destination.md](references/destination.md) has what to push on and when this itself should go to a thread.
 
-End with the brief in chat: the destination line, what is in and what is out, and what you assumed. The user agrees it or corrects it. Then open the job's issue with a short title and the destination line.
+End with the brief in chat: the destination line, what is in and what is out, and what you assumed. The user agrees it or corrects it. Then open the job's issue. It is where anyone starts reading the job, so it holds more than the destination: what nobody knows yet, and a link to every source the job leans on. [references/destination.md](references/destination.md) has its shape.
 
 ## 2. Find out and spec
 
@@ -48,11 +48,11 @@ What several pieces share (a name, the data passed between them, a rule both obe
 
 Each independent part of the job gets a `shape` thread. Questions a spec waits on get a `research`, `test-pit` or `prototype` thread. Run as many threads as you like that need nothing from the user, and at most two at a time that ask the user questions: the user's attention is the bottleneck, and parallel conversations ask the same thing twice.
 
-Every thread starts blank; [references/briefing.md](references/briefing.md) says what a briefing carries. A job with more than one thread gets a page, so the user sees the whole of it in one place; [references/page.md](references/page.md) says how.
+Every thread starts blank; [references/briefing.md](references/briefing.md) says what a briefing carries. A job with more than one thread gets a page, so the user sees the whole of it in one place; [references/page.md](references/page.md) says how. Build it when the second thread starts, even if the job began as one part: a page that waits for the job to look big never gets built.
 
 ## 3. Plan
 
-When every spec is in, start one `plan` thread for the whole job. Units are cut once, from all the specs together, so that each unit is cut knowing every decision. A part planned alone cannot see the work it shares with the others. The plan comes back with the units and their order: which start together and which wait.
+When every spec is in, read them side by side for anything two parts share that none of them settles: a format, a name, the data one hands the other. Each spec thread saw only its own part, so a gap between them shows only here. Settle it first, with the user or in its own `shape` thread. Then start one `plan` thread for the whole job. Units are cut once, from all the specs together, so that each unit is cut knowing every decision. A part planned alone cannot see the work it shares with the others. The plan comes back with the units and their order: which start together and which wait.
 
 ## 4. Go
 
@@ -74,10 +74,10 @@ Then hand over: move the job to the review state and tell the user in one line w
 
 ## A small job
 
-A job with one part and nothing to find out is one thread that loads `shape`, `plan` and `build` in turn. It gets no page: the brief is the issue body, the plan is shown in the thread, and the thread asks for the go itself.
+A job with one part and nothing to find out is one thread that loads `shape`, `plan` and `build` in turn. It gets no page: the issue carries the job, the plan is shown in the thread, and the thread asks for the go itself. When it needs a second thread, it is no longer small.
 
 ## The tracker and your memory
 
-You are the only writer in the tracker, so that it has one author and threads spend their context on the work. Open a sub-issue when a thread starts and move it when the thread starts, waits or finishes. Threads report to you with one line and a link.
+You are the only writer in the tracker, so that it has one author and threads spend their context on the work. Open a sub-issue when a thread starts and move it when the thread starts, waits or finishes. Threads report to you with one line and a link. When a report settles something in the job's Fog, or turns up something new nobody knows, change the Fog in the same turn, so the issue never says the job is clearer or murkier than it is.
 
 Everything needed to carry a job on lives outside you: its state in the tracker, its content on the page. When the user asks where a job stands, or you wake without the history, read those first.
